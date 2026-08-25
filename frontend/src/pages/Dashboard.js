@@ -6,9 +6,9 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { toast } from 'sonner';
-import axios from 'axios';
+import api from '../lib/api';
 
-const API = process.env.REACT_APP_BACKEND_URL + '/api';
+import { API } from '../lib/api';
 
 const Dashboard = () => {
     const { user } = useAuth();
@@ -46,29 +46,29 @@ const Dashboard = () => {
         setLoading(true);
         try {
             const [genresRes] = await Promise.all([
-                axios.get(`${API}/genres`)
+                api.get(`${API}/genres`)
             ]);
             setGenres(genresRes.data);
 
             // Fetch books
             if (user.role === 'owner') {
-                const booksRes = await axios.get(`${API}/books?owner_only=true`);
+                const booksRes = await api.get(`${API}/books?owner_only=true`);
                 setMyBooks(booksRes.data);
                 
-                const pendingBooksRes = await axios.get(`${API}/owner/pending-books`, { withCredentials: true });
+                const pendingBooksRes = await api.get(`${API}/owner/pending-books`);
                 setPendingBooks(pendingBooksRes.data);
                 
-                const pendingAuthorsRes = await axios.get(`${API}/owner/pending-authors`, { withCredentials: true });
+                const pendingAuthorsRes = await api.get(`${API}/owner/pending-authors`);
                 setPendingAuthors(pendingAuthorsRes.data);
                 
-                const ordersRes = await axios.get(`${API}/orders`, { withCredentials: true });
+                const ordersRes = await api.get(`${API}/orders`);
                 setOrders(ordersRes.data);
             } else {
-                const booksRes = await axios.get(`${API}/books?author_id=${user._id}`);
+                const booksRes = await api.get(`${API}/books?author_id=${user._id}`);
                 setMyBooks(booksRes.data);
             }
 
-            const submissionsRes = await axios.get(`${API}/submissions`, { withCredentials: true });
+            const submissionsRes = await api.get(`${API}/submissions`);
             setSubmissions(submissionsRes.data);
 
         } catch (error) {
@@ -81,10 +81,10 @@ const Dashboard = () => {
     const handleAddBook = async (e) => {
         e.preventDefault();
         try {
-            await axios.post(`${API}/books`, {
+            await api.post(`${API}/books`, {
                 ...newBook,
                 price: parseFloat(newBook.price)
-            }, { withCredentials: true });
+            });
             
             toast.success('Livro adicionado com sucesso!');
             setShowAddBook(false);
@@ -97,7 +97,7 @@ const Dashboard = () => {
 
     const handleApproveBook = async (bookId, approved) => {
         try {
-            await axios.put(`${API}/owner/approve-book/${bookId}?approved=${approved}`, {}, { withCredentials: true });
+            await api.put(`${API}/owner/approve-book/${bookId}?approved=${approved}`, {});
             toast.success(approved ? 'Livro aprovado!' : 'Livro rejeitado');
             fetchData();
         } catch (error) {
@@ -107,7 +107,7 @@ const Dashboard = () => {
 
     const handleApproveAuthor = async (authorId, approved) => {
         try {
-            await axios.put(`${API}/owner/approve-author/${authorId}?approved=${approved}`, {}, { withCredentials: true });
+            await api.put(`${API}/owner/approve-author/${authorId}?approved=${approved}`, {});
             toast.success(approved ? 'Autor aprovado!' : 'Autor rejeitado');
             fetchData();
         } catch (error) {
@@ -120,11 +120,11 @@ const Dashboard = () => {
         if (!feedback) return;
 
         try {
-            await axios.put(`${API}/submissions/${submissionId}/feedback`, {
+            await api.put(`${API}/submissions/${submissionId}/feedback`, {
                 status,
                 feedback,
                 approved
-            }, { withCredentials: true });
+            });
             toast.success('Feedback enviado!');
             fetchData();
         } catch (error) {
@@ -136,7 +136,7 @@ const Dashboard = () => {
         if (!confirm('Tem certeza que deseja excluir este livro?')) return;
         
         try {
-            await axios.delete(`${API}/books/${bookId}`, { withCredentials: true });
+            await api.delete(`${API}/books/${bookId}`);
             toast.success('Livro excluído!');
             fetchData();
         } catch (error) {
@@ -146,7 +146,7 @@ const Dashboard = () => {
 
     const handleUpdateOrderStatus = async (orderId, status) => {
         try {
-            await axios.put(`${API}/orders/${orderId}/status?status=${status}`, {}, { withCredentials: true });
+            await api.put(`${API}/orders/${orderId}/status?status=${status}`, {});
             toast.success('Status atualizado!');
             fetchData();
         } catch (error) {

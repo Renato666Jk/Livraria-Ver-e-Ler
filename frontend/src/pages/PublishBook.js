@@ -3,9 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { Send, FileText, AlertCircle } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { toast } from 'sonner';
-import axios from 'axios';
+import api from '../lib/api';
 
-const API = process.env.REACT_APP_BACKEND_URL + '/api';
+import { API } from '../lib/api';
 
 const PublishBook = () => {
     const { user } = useAuth();
@@ -21,7 +21,7 @@ const PublishBook = () => {
     useEffect(() => {
         const fetchGenres = async () => {
             try {
-                const response = await axios.get(`${API}/genres`);
+                const response = await api.get(`${API}/genres`);
                 setGenres(response.data);
             } catch (error) {
                 console.error('Error fetching genres:', error);
@@ -41,7 +41,7 @@ const PublishBook = () => {
 
         setLoading(true);
         try {
-            await axios.post(`${API}/submissions`, formData, { withCredentials: true });
+            await api.post(`${API}/submissions`, formData);
             toast.success('Submissão enviada com sucesso! Entraremos em contato em breve.');
             setFormData({ title: '', synopsis: '', message: '' });
         } catch (error) {

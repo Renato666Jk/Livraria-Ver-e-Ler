@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, User } from 'lucide-react';
-import axios from 'axios';
+import api from '../lib/api';
 import BookCard from '../components/BookCard';
 
-const API = process.env.REACT_APP_BACKEND_URL + '/api';
+import { API } from '../lib/api';
 
 const Marketplace = () => {
     const [books, setBooks] = useState([]);
@@ -19,9 +19,9 @@ const Marketplace = () => {
         const fetchData = async () => {
             try {
                 const [booksRes, authorsRes, genresRes] = await Promise.all([
-                    axios.get(`${API}/books`),
-                    axios.get(`${API}/authors`),
-                    axios.get(`${API}/genres`)
+                    api.get(`${API}/books`),
+                    api.get(`${API}/authors`),
+                    api.get(`${API}/genres`)
                 ]);
                 setBooks(booksRes.data);
                 setAuthors(authorsRes.data);

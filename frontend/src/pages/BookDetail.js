@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Star, ShoppingCart, BookOpen, User, ArrowLeft } from 'lucide-react';
-import axios from 'axios';
+import api from '../lib/api';
 import { useCart } from '../contexts/CartContext';
 import { useAuth } from '../contexts/AuthContext';
 import { toast } from 'sonner';
 
-const API = process.env.REACT_APP_BACKEND_URL + '/api';
+import { API } from '../lib/api';
 
 const BookDetail = () => {
     const { id } = useParams();
@@ -22,7 +22,7 @@ const BookDetail = () => {
     useEffect(() => {
         const fetchBook = async () => {
             try {
-                const response = await axios.get(`${API}/books/${id}`);
+                const response = await api.get(`${API}/books/${id}`);
                 setBook(response.data);
             } catch (error) {
                 console.error('Error fetching book:', error);
@@ -55,17 +55,17 @@ const BookDetail = () => {
         
         setSubmittingReview(true);
         try {
-            await axios.post(`${API}/reviews`, {
+            await api.post(`${API}/reviews`, {
                 book_id: book.id,
                 rating: newReview.rating,
                 comment: newReview.comment
-            }, { withCredentials: true });
+            });
             
             toast.success('Avaliação enviada!');
             setNewReview({ rating: 5, comment: '' });
             
             // Refresh book data
-            const response = await axios.get(`${API}/books/${id}`);
+            const response = await api.get(`${API}/books/${id}`);
             setBook(response.data);
         } catch (error) {
             const message = error.response?.data?.detail || 'Erro ao enviar avaliação';

@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { BookOpen, Award, Heart, Star, GraduationCap, Users, Globe } from 'lucide-react';
-import axios from 'axios';
+import api from '../lib/api';
 
-const API = process.env.REACT_APP_BACKEND_URL + '/api';
+import { API } from '../lib/api';
 
 const AuthorStory = () => {
     const [owner, setOwner] = useState(null);
@@ -12,7 +12,7 @@ const AuthorStory = () => {
     useEffect(() => {
         const fetchOwner = async () => {
             try {
-                const response = await axios.get(`${API}/owner`);
+                const response = await api.get(`${API}/owner`);
                 setOwner(response.data);
             } catch (error) {
                 console.error('Error fetching owner:', error);

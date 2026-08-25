@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { User, BookOpen, ArrowLeft } from 'lucide-react';
-import axios from 'axios';
+import api from '../lib/api';
 import BookCard from '../components/BookCard';
 
-const API = process.env.REACT_APP_BACKEND_URL + '/api';
+import { API } from '../lib/api';
 
 const AuthorProfile = () => {
     const { id } = useParams();
@@ -14,7 +14,7 @@ const AuthorProfile = () => {
     useEffect(() => {
         const fetchAuthor = async () => {
             try {
-                const response = await axios.get(`${API}/authors/${id}`);
+                const response = await api.get(`${API}/authors/${id}`);
                 setAuthor(response.data);
             } catch (error) {
                 console.error('Error fetching author:', error);

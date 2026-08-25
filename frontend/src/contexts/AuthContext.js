@@ -1,9 +1,7 @@
 import { createContext, useContext, useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../lib/api';
 
 const AuthContext = createContext(null);
-
-const API = process.env.REACT_APP_BACKEND_URL + '/api';
 
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
@@ -11,10 +9,8 @@ export const AuthProvider = ({ children }) => {
 
     const checkAuth = async () => {
         try {
-            const response = await axios.get(`${API}/auth/me`, {
-                withCredentials: true
-            });
-            setUser(response.data);
+            const { data } = await api.get('/auth/me');
+            setUser(data);
         } catch (error) {
             setUser(null);
         } finally {
@@ -27,26 +23,30 @@ export const AuthProvider = ({ children }) => {
     }, []);
 
     const login = async (email, password) => {
-        const response = await axios.post(`${API}/auth/login`, 
-            { email, password },
-            { withCredentials: true }
-        );
-        setUser(response.data);
-        return response.data;
+        const { data } = await api.post('/auth/login', { email, password });
+        setUser(data);
+        return data;
     };
 
-    const register = async (email, password, name, role = 'reader') => {
-        const response = await axios.post(`${API}/auth/register`,
-            { email, password, name, role },
-            { withCredentials: true }
-        );
-        setUser(response.data);
-        return response.data;
+    const register = async ({ email, password, name, whatsapp, role = 'reader', aceiteLgpd }) => {
+        const { data } = await api.post('/auth/register', {
+            email,
+            password,
+            name,
+            whatsapp: whatsapp || null,
+            role,
+            aceite_lgpd: Boolean(aceiteLgpd),
+        });
+        setUser(data);
+        return data;
     };
 
     const logout = async () => {
-        await axios.post(`${API}/auth/logout`, {}, { withCredentials: true });
-        setUser(null);
+        try {
+            await api.post('/auth/logout', {});
+        } finally {
+            setUser(null);
+        }
     };
 
     return (

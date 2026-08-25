@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Menu, X, ShoppingCart, User, LogOut, BookOpen, LayoutDashboard } from 'lucide-react';
+import { Menu, X, ShoppingCart, User, LogOut, BookOpen, LayoutDashboard, ShieldCheck, Lock } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useCart } from '../contexts/CartContext';
 
@@ -18,6 +18,7 @@ const Header = () => {
     const navLinks = [
         { name: 'A Minha História', href: '/historia' },
         { name: 'Meus Livros', href: '/livros-do-autor' },
+        { name: 'Galeria', href: '/galeria' },
         { name: 'Mercado de Autores', href: '/marketplace' },
         { name: 'Loja', href: 'https://loja.infinitepay.io/ver_ler', external: true },
         { name: 'Publicar Meu Livro', href: '/publicar' },
@@ -88,6 +89,24 @@ const Header = () => {
                                         Dashboard
                                     </Link>
                                 )}
+                                {user.role === 'owner' && (
+                                    <Link 
+                                        to="/painel" 
+                                        className="flex items-center gap-2 text-sm font-medium text-[#0A1128] hover:text-[#D4AF37] transition-colors"
+                                        data-testid="painel-link"
+                                    >
+                                        <ShieldCheck className="w-4 h-4" strokeWidth={1.5} />
+                                        Painel
+                                    </Link>
+                                )}
+                                <Link 
+                                    to="/meus-dados" 
+                                    className="flex items-center gap-2 text-sm font-medium text-[#0A1128] hover:text-[#D4AF37] transition-colors"
+                                    data-testid="meus-dados-link"
+                                >
+                                    <Lock className="w-4 h-4" strokeWidth={1.5} />
+                                    Meus dados
+                                </Link>
                                 <button 
                                     onClick={handleLogout}
                                     className="flex items-center gap-2 text-sm font-medium text-[#0A1128] hover:text-[#D4AF37] transition-colors"
@@ -163,6 +182,24 @@ const Header = () => {
                                         Dashboard
                                     </Link>
                                 )}
+                                {user.role === 'owner' && (
+                                    <Link 
+                                        to="/painel"
+                                        onClick={() => setMobileMenuOpen(false)}
+                                        className="flex items-center gap-2 text-[#0A1128] font-medium py-2"
+                                    >
+                                        <ShieldCheck className="w-4 h-4" />
+                                        Painel
+                                    </Link>
+                                )}
+                                <Link 
+                                    to="/meus-dados"
+                                    onClick={() => setMobileMenuOpen(false)}
+                                    className="flex items-center gap-2 text-[#0A1128] font-medium py-2"
+                                >
+                                    <Lock className="w-4 h-4" />
+                                    Meus dados
+                                </Link>
                                 <button 
                                     onClick={() => { handleLogout(); setMobileMenuOpen(false); }}
                                     className="flex items-center gap-2 text-[#0A1128] font-medium py-2"

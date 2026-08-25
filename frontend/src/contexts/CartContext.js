@@ -1,10 +1,10 @@
 import { createContext, useContext, useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../lib/api';
 import { useAuth } from './AuthContext';
 
 const CartContext = createContext(null);
 
-const API = process.env.REACT_APP_BACKEND_URL + '/api';
+import { API } from '../lib/api';
 
 export const CartProvider = ({ children }) => {
     const [cartItems, setCartItems] = useState([]);
@@ -18,7 +18,7 @@ export const CartProvider = ({ children }) => {
         }
         try {
             setLoading(true);
-            const response = await axios.get(`${API}/cart`, { withCredentials: true });
+            const response = await api.get(`${API}/cart`);
             setCartItems(response.data);
         } catch (error) {
             console.error('Error fetching cart:', error);
@@ -33,7 +33,7 @@ export const CartProvider = ({ children }) => {
 
     const addToCart = async (bookId, quantity = 1) => {
         try {
-            await axios.post(`${API}/cart`, { book_id: bookId, quantity }, { withCredentials: true });
+            await api.post(`${API}/cart`, { book_id: bookId, quantity });
             await fetchCart();
         } catch (error) {
             throw error;
@@ -42,7 +42,7 @@ export const CartProvider = ({ children }) => {
 
     const removeFromCart = async (bookId) => {
         try {
-            await axios.delete(`${API}/cart/${bookId}`, { withCredentials: true });
+            await api.delete(`${API}/cart/${bookId}`);
             await fetchCart();
         } catch (error) {
             throw error;
@@ -51,7 +51,7 @@ export const CartProvider = ({ children }) => {
 
     const clearCart = async () => {
         try {
-            await axios.delete(`${API}/cart`, { withCredentials: true });
+            await api.delete(`${API}/cart`);
             setCartItems([]);
         } catch (error) {
             throw error;

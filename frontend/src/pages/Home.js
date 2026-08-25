@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Users, Award, PenTool, ExternalLink, Sparkles } from 'lucide-react';
-import axios from 'axios';
+import api from '../lib/api';
 import BookCarousel3D from '../components/BookCarousel3D';
 
-const API = process.env.REACT_APP_BACKEND_URL + '/api';
+import { API } from '../lib/api';
 
 const Home = () => {
     const [owner, setOwner] = useState(null);
@@ -13,7 +13,7 @@ const Home = () => {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const ownerRes = await axios.get(`${API}/owner`);
+                const ownerRes = await api.get(`${API}/owner`);
                 setOwner(ownerRes.data);
             } catch (error) {
                 console.error('Error fetching data:', error);

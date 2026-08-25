@@ -3,10 +3,10 @@ import { Trash2, Plus, Minus, ShoppingBag, ArrowRight } from 'lucide-react';
 import { useCart } from '../contexts/CartContext';
 import { useAuth } from '../contexts/AuthContext';
 import { toast } from 'sonner';
-import axios from 'axios';
+import api from '../lib/api';
 import { useState } from 'react';
 
-const API = process.env.REACT_APP_BACKEND_URL + '/api';
+import { API } from '../lib/api';
 
 const Cart = () => {
     const { cartItems, loading, removeFromCart, clearCart, cartTotal, fetchCart } = useCart();
@@ -32,7 +32,7 @@ const Cart = () => {
 
         setCheckingOut(true);
         try {
-            const response = await axios.post(`${API}/checkout`, {}, { withCredentials: true });
+            const response = await api.post(`${API}/checkout`, {});
             navigate('/checkout', { state: { order: response.data } });
         } catch (error) {
             const message = error.response?.data?.detail || 'Erro ao processar pedido';
