@@ -60,7 +60,7 @@ Para atualizar sua cópia local depois: `git pull`.
 
 ## 👨‍💻 Autor
 
-**Renato Machado** — desenvolvedor full-stack júnior e engenheiro de IA aplicada, de Porto Alegre (RS).
+**Renato Machado** — Desenvolvedor Full-Stack, Engenheiro de IA Aplicada, de Porto Alegre (RS).
 
 - GitHub: [@Renato666Jk](https://github.com/Renato666Jk)
 - LinkedIn: [renatomachado8792](https://www.linkedin.com/in/renatomachado8792)
