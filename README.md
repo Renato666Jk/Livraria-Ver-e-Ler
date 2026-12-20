@@ -1,80 +1,71 @@
 # 📚 Livraria Ver e Ler
 
-> Uma aplicação completa para o gerenciamento eficiente de recursos de livrarias e bibliotecas, permitindo o controle centralizado de acervos, membros e movimentações.
+> Plataforma completa para livrarias e bibliotecas: acervo, membros, empréstimos e movimentações em um só lugar.
 
----
+## 🎯 Objetivo
 
-## 📌 Índice
-* [Sobre o Projeto](#-sobre-o-projeto)
-* [⚙️ Funcionalidades](#️-funcionalidades)
-* [🛠️ Estrutura do Repositório](#️-estrutura-do-repositório)
-* [🚀 Instruções de Instalação](#-instruções-de-instalação)
-* [💻 Como Utilizar](#-como-utilizar)
-* [🤝 Como Contribuir](#-como-contribuir)
-* [📝 Licença](#-licença)
+Simplificar a administração diária de uma livraria/biblioteca, unindo backend de regras de negócio e interface moderna para administradores e usuários finais. Projeto criado para a **Livraria Ver e Ler**, do cliente e colaborador Sandro Gonçalves.
 
----
+## ✨ O que o sistema faz
 
-## 💻 Sobre o Projeto
-O **Livraria Ver e Ler** é um sistema desenvolvido para simplificar a administração diária de uma biblioteca ou livraria. A plataforma une um ecossistema com divisões claras entre o processamento de regras de negócio e a interface visual, fornecendo uma experiência fluida tanto para os administradores quanto para os usuários finais.
+- **Gestão de acervo** — adicionar, editar, visualizar e remover livros.
+- **Controle de membros** — cadastro e gerenciamento dos usuários associados.
+- **Histórico de transações** — empréstimos, devoluções e status de cada item.
+- **Busca inteligente** — pesquisa rápida de livros e membros.
+- **Interface intuitiva** — visual moderno, limpo e focado em usabilidade.
+- **Testes automatizados** — suíte em `tests/` e relatórios em `test_reports/`.
 
-## ⚙️ Funcionalidades
-* **Gestão de Acervo:** Adicione, edite, visualize e remova livros de forma simplificada.
-* **Controle de Membros:** Cadastro e gerenciamento completo dos usuários associados à biblioteca.
-* **Histórico de Transações:** Rastreamento em tempo real de empréstimos, devoluções e status de cada item.
-* **Busca Inteligente:** Sistema de pesquisa rápida para localizar livros e membros instantaneamente.
-* **Interface Intuitiva:** Visual moderno, limpo e focado na usabilidade do usuário.
+## 🛠️ Linguagem e tecnologias
 
-## 🛠️ Estrutura do Repositório
-O projeto está organizado com foco em modularidade:
-* `/backend`: Código-fonte responsável pela API, banco de dados e regras de negócio.
-* `/frontend`: Interface gráfica do usuário.
-* `/tests`: Suíte de testes automatizados para garantir a estabilidade da aplicação.
+| Camada | Tecnologia |
+|---|---|
+| Backend | Python (`backend/server.py`) |
+| Frontend | React (Create React App + CRACO), JavaScript |
+| Estilo | Tailwind CSS |
+| Testes | Python (`backend_test.py`, `tests/`) |
 
-## 🚀 Instruções de Instalação
+## 📁 Estrutura
 
-### Pré-requisitos
-Antes de começar, certifique-se de ter instalado em sua máquina:
-* [Git](https://git-scm.com)
-* [Node.js](https://nodejs.org) (v14 ou superior)
-
-### Passo a Passo
-
-```bash
-# 1. Clone este repositório
-\$ git clone https://github.com/Renato666Jk/Livraria-Ver-e-Ler.git
-
-# 2. Acesse a pasta do projeto
-\$ cd Livraria-Ver-e-Ler
-
-# 3. Instale as dependências necessárias
-\$ npm install
+```text
+backend/    API, banco de dados e regras de negócio (Python)
+frontend/   Interface do usuário (React + Tailwind)
+tests/      Testes automatizados
 ```
 
-## 💻 Como Utilizar
-
-Para iniciar a aplicação em ambiente de desenvolvimento, execute o comando abaixo:
+## 🚀 Como clonar e rodar
 
 ```bash
-\$ npm start
+# HTTPS
+git clone https://github.com/Renato666Jk/Livraria-Ver-e-Ler.git
+
+# ou SSH
+git clone git@github.com:Renato666Jk/Livraria-Ver-e-Ler.git
+
+cd Livraria-Ver-e-Ler
 ```
 
-Após o início do servidor, a aplicação abrirá automaticamente no seu navegador. Caso não abra, acesse manualmente pelo endereço:
-👉 [http://localhost:3000](http://localhost:3000)
+Pré-requisitos: Git, Python 3 e Node.js.
 
-## 🤝 Como Contribuir
+```bash
+# Backend
+cd backend && pip install -r requirements.txt && python server.py
 
-Contribuições tornam a comunidade open source um lugar incrível para aprender, inspirar e criar. Toda ajuda é muito bem-vinda!
+# Frontend (em outro terminal)
+cd frontend && npm install && npm start
+```
 
-1. Faça um **Fork** do projeto.
-2. Crie uma **Branch** para sua modificação (`git checkout -b feature/NovaFuncionalidade`).
-3. Faça o **Commit** das suas alterações (`git commit -m 'Adiciona nova funcionalidade x'`).
-4. Envie as alterações para o seu repositório (`git push origin feature/NovaFuncionalidade`).
-5. Abra um **Pull Request** detalhando as melhorias que você realizou.
-   * *Nota: Certifique-se de incluir testes para as novas funcionalidades adicionadas.*
+Frontend em `http://localhost:3000`.
 
-## 📝 Licença
-Este projeto está sob a licença **MIT**. Consulte o arquivo `LICENSE` no repositório para obter mais detalhes.
+Para atualizar sua cópia local depois: `git pull`.
 
----
-Desenvolvido por [Renato666Jk](https://github.com/Renato666Jk).
+## 👨‍💻 Autor
+
+**Renato Machado** — desenvolvedor full-stack júnior e engenheiro de IA aplicada, de Porto Alegre (RS).
+
+- GitHub: [@Renato666Jk](https://github.com/Renato666Jk)
+- LinkedIn: [renatomachado8792](https://www.linkedin.com/in/renatomachado8792)
+- Instagram: [@renatomachado199](https://www.instagram.com/renatomachado199)
+
+## 📄 Licença e uso
+
+Projeto autoral de Renato Machado. Uso pessoal/educacional; para uso comercial ou licenciamento, entre em contato com o autor.
